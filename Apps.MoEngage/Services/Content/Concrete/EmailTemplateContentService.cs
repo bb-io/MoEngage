@@ -163,12 +163,14 @@ public class EmailTemplateContentService(InvocationContext invocationContext)
             x => x.Data.Templates,
             PageSize);
 
-    private Task<EmailTemplateDto> GetTemplate(string templateId)
+    private async Task<EmailTemplateDto> GetTemplate(string templateId)
     {
         InputValidator.Require(templateId, "Email template ID");
 
-        return DataClient.ExecuteWithErrorHandling<EmailTemplateDto>(
-            new RestRequest($"{TemplatesPath}/{Uri.EscapeDataString(templateId)}"));
+        var request = new RestRequest($"{TemplatesPath}/{Uri.EscapeDataString(templateId)}");
+        var response = await DataClient.ExecuteWithErrorHandling<DataDto<EmailTemplateDto>>(request);
+
+        return response.Data;
     }
 
     private async Task<string> CreateTemplate(Dictionary<string, object> body)

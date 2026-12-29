@@ -16,7 +16,7 @@ public class TagsRequest
     [DataSource(typeof(TaggableContentDataHandler))]
     public string ContentId { get; set; } = string.Empty;
 
-    [Display("Tags", Description = "Tag names for email campaigns and tag IDs for content blocks.")]
+    [Display("Tags", Description = "Tag names for email campaigns and tag IDs for content blocks. Use tags that already exist in MoEngage.")]
     [DataSource(typeof(TagDataHandler))]
     public IEnumerable<string> Tags { get; set; } = [];
 }

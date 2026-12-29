@@ -39,7 +39,7 @@ MoEngage uses a different API key for each type of content, so you need three ke
 
 | Content type | How translations are stored |
 | --- | --- |
-| Email campaign | In the same campaign, under the selected locale. Only draft campaigns can be updated. |
+| Email campaign | In the same campaign, under the selected locale. Only draft campaigns can be updated, and every locale of the campaign must have a from address. |
 | Email template | In a separate template named `{original name}_{locale}`. |
 | Content block | In a separate content block named `{original name}_{locale}`. |
 
@@ -106,7 +106,9 @@ A new content block is available to the same teams as the original. Tags are not
 ### Tags
 
 - **Add tags** adds tags and tells you which were added and which were already there.
-- **Remove tags** removes tags and tells you which were removed and which were not found.
+- **Remove tags** removes tags and tells you which were removed and which were not found. The last tag of an email campaign can only be removed in MoEngage.
+
+Use tags that already exist in MoEngage. Email campaigns do not accept new ones.
 
 Email templates do not have tags. Email campaigns use tag names. Content blocks use tag IDs, because MoEngage does not share the names of their tags. The list shows which content blocks use each tag.
 

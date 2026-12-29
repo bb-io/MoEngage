@@ -44,7 +44,7 @@ public class EmailTemplateActionsTests : TestBase
         var result = await actions.UploadEmailTemplate(new UploadEmailTemplateRequest
         {
             Content = new FileReference { Name = "email-template.html", ContentType = "text/html" },
-            Locale = "es-MX"
+            Locale = "es-ES"
         });
 
         PrintJsonResult(result);

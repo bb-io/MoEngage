@@ -21,14 +21,14 @@ public class CampaignEmailActionsTests : TestBase
     }
 
     [TestMethod]
-    public async Task DownloadCampaignEmail_FirstFoundCampaignEmail_ReturnsFile()
+    public async Task DownloadCampaignEmail_LastFoundCampaignEmail_ReturnsFile()
     {
         var actions = new CampaignEmailActions(InvocationContext, FileManager);
         var campaigns = await actions.SearchCampaignEmails(new SearchCampaignEmailsRequest());
 
         var result = await actions.DownloadCampaignEmail(new DownloadCampaignEmailRequest
         {
-            CampaignId = campaigns.Items.First().Id
+            CampaignId = campaigns.Items.Last().Id
         });
 
         PrintJsonResult(result);
@@ -44,7 +44,7 @@ public class CampaignEmailActionsTests : TestBase
         var result = await actions.UploadCampaignEmail(new UploadCampaignEmailRequest
         {
             Content = new FileReference { Name = "campaign-email.html", ContentType = "text/html" },
-            Locale = "es-MX"
+            Locale = "es-ES"
         });
 
         PrintJsonResult(result);

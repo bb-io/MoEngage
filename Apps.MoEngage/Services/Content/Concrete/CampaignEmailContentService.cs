@@ -99,6 +99,7 @@ public class CampaignEmailContentService(InvocationContext invocationContext)
                 $"The campaign '{campaign.Name}' has no email content or no variation '{requestedVariation}' to update.");
 
         ApplyTranslation(email, content, input.EmailEditor);
+        EnsureSenderAddresses(campaign, campaignContent);
 
         var components = new Dictionary<string, object> { ["campaign_content"] = campaignContent.ToPayload() };
         if (!string.IsNullOrWhiteSpace(input.NewName))
@@ -120,6 +121,10 @@ public class CampaignEmailContentService(InvocationContext invocationContext)
 
     public async Task SetTags(string contentId, List<string> tags)
     {
+        if (tags.Count == 0)
+            throw new PluginMisconfigurationException(
+                "MoEngage does not let apps remove the last tag of a campaign. Remove it in MoEngage, or add another tag to the campaign first.");
+
         var campaign = await GetCampaign(contentId);
 
         await UpdateCampaign(campaign, new Dictionary<string, object>
@@ -199,6 +204,15 @@ public class CampaignEmailContentService(InvocationContext invocationContext)
 
         if (!string.IsNullOrWhiteSpace(content.SenderName))
             email["sender_name"] = content.SenderName;
+    }
+
+    private static void EnsureSenderAddresses(CampaignDto campaign, CampaignEmailContent campaignContent)
+    {
+        var locales = campaignContent.GetLocalesWithoutSenderAddress();
+
+        if (locales.Count > 0)
+            throw new PluginMisconfigurationException(
+                $"MoEngage only accepts updates when every locale of the campaign has a 'From' email address. Fill it in for the campaign '{campaign.Name}' in MoEngage and try again. Locales without it: {string.Join(", ", locales)}.");
     }
 
     private static string GetEditor(string? requestedEditor, string? currentEditor)

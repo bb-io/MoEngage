@@ -12,7 +12,7 @@ public class CampaignDto
     public string? SearchCampaignId { get; set; }
 
     [JsonProperty("status")]
-    public string? Status { get; set; }
+    public string? OriginalStatus { get; set; }
 
     [JsonProperty("channel")]
     public string Channel { get; set; } = string.Empty;
@@ -37,6 +37,9 @@ public class CampaignDto
 
     [JsonIgnore]
     public string Id => CampaignId ?? SearchCampaignId ?? string.Empty;
+
+    [JsonIgnore]
+    public string? Status => OriginalStatus?.ToUpperInvariant();
 
     [JsonIgnore]
     public string Name => BasicDetails?["name"]?.ToString() ?? string.Empty;

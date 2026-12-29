@@ -44,7 +44,7 @@ public class ContentBlockActionsTests : TestBase
         var result = await actions.UploadContentBlock(new UploadContentBlockRequest
         {
             Content = new FileReference { Name = "content-block.html", ContentType = "text/html" },
-            Locale = "es-MX"
+            Locale = "es-ES"
         });
 
         PrintJsonResult(result);

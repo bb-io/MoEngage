@@ -8,6 +8,7 @@ public class CampaignEmailContent
     private const string ContentKey = "content";
     private const string LocalesKey = "locales";
     private const string EmailKey = "email";
+    private const string SenderAddressKey = "from_address";
     private const string VariationDetailsKey = "variation_details";
     private const string VariationPrefix = "variation_";
     private const int MinimumVariations = 2;
@@ -63,6 +64,18 @@ public class CampaignEmailContent
         campaignContent[LocalesKey] = new JArray(Content.Properties().Select(x => x.Name));
     }
 
+    public List<string> GetLocalesWithoutSenderAddress()
+    {
+        var localeNodes = HasLocales
+            ? Content.Properties().Where(x => x.Value is JObject).ToDictionary(x => x.Name, x => (JObject)x.Value)
+            : new Dictionary<string, JObject> { [SystemInfo.DefaultLocale] = Content };
+
+        return localeNodes
+            .Where(x => GetEmails(x.Value).Any(email => string.IsNullOrWhiteSpace(email[SenderAddressKey]?.ToString())))
+            .Select(x => x.Key)
+            .ToList();
+    }
+
     public JObject ToPayload()
     {
         var payload = (JObject)campaignContent.DeepClone();
@@ -74,6 +87,15 @@ public class CampaignEmailContent
         RemoveNulls(payload);
 
         return payload;
+    }
+
+    private static IEnumerable<JObject> GetEmails(JObject localeNode)
+    {
+        var variations = GetVariationNames(localeNode).ToList();
+
+        return variations.Count == 0
+            ? new[] { localeNode[EmailKey] }.OfType<JObject>()
+            : variations.Select(x => localeNode[x]?[EmailKey]).OfType<JObject>();
     }
 
     private static IEnumerable<string> GetVariationNames(JObject node) =>

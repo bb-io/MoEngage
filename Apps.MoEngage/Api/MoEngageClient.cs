@@ -144,6 +144,7 @@ public class MoEngageClient : BlackBirdRestClient
 
             var details = error.SelectTokens("error.details[*]")
                 .OfType<JObject>()
+                .Where(x => x["message"]?.ToString() != message)
                 .Select(x => $"{x["target"]} {x["message"]}".Trim())
                 .Where(x => x.Length > 0);
 

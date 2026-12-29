@@ -8,42 +8,47 @@ namespace Tests.MoEngage;
 [TestClass]
 public class TagActionsTests : TestBase
 {
-    private const string TestTag = "blackbird-test";
-
     [TestMethod]
     [Ignore("Creates real data. Run manually against a disposable test account.")]
-    public async Task AddTags_FirstDraftCampaign_AddsTag()
+    public async Task AddTags_TaggedDraftCampaign_AddsTag()
     {
         var actions = new TagActions(InvocationContext);
 
-        var result = await actions.AddTags(await CreateRequest());
+        var request = await CreateRequest();
+
+        var result = await actions.AddTags(request);
 
         PrintJsonResult(result);
-        CollectionAssert.Contains(result.AllTags, TestTag);
+        CollectionAssert.Contains(result.AllTags, request.Tags.Single());
     }
 
     [TestMethod]
     [Ignore("Creates real data. Run manually against a disposable test account.")]
-    public async Task RemoveTags_FirstDraftCampaign_RemovesTag()
+    public async Task RemoveTags_TaggedDraftCampaign_RemovesTag()
     {
         var actions = new TagActions(InvocationContext);
 
-        var result = await actions.RemoveTags(await CreateRequest());
+        var request = await CreateRequest();
+        await actions.AddTags(request);
+
+        var result = await actions.RemoveTags(request);
 
         PrintJsonResult(result);
-        CollectionAssert.DoesNotContain(result.AllTags, TestTag);
+        CollectionAssert.DoesNotContain(result.AllTags, request.Tags.Single());
     }
 
     private async Task<TagsRequest> CreateRequest()
     {
         var campaigns = await new CampaignEmailActions(InvocationContext, FileManager)
             .SearchCampaignEmails(new SearchCampaignEmailsRequest { Statuses = [ContentStatuses.Draft] });
+        var campaign = campaigns.Items.First(x => x.Tags.Any());
+        var otherTag = campaigns.Items.SelectMany(x => x.Tags).Except(campaign.Tags).First();
 
         return new()
         {
             ContentType = ContentTypes.EmailCampaign,
-            ContentId = campaigns.Items.First().Id,
-            Tags = [TestTag]
+            ContentId = campaign.Id,
+            Tags = [otherTag]
         };
     }
 }

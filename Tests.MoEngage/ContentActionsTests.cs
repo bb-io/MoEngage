@@ -24,7 +24,7 @@ public class ContentActionsTests : TestBase
     [DataRow(ContentTypes.EmailCampaign)]
     [DataRow(ContentTypes.EmailTemplate)]
     [DataRow(ContentTypes.ContentBlock)]
-    public async Task DownloadContent_FirstFoundContent_ReturnsFile(string contentType)
+    public async Task DownloadContent_LastFoundContent_ReturnsFile(string contentType)
     {
         var actions = new ContentActions(InvocationContext, FileManager);
         var content = await actions.SearchContent(new SearchContentRequest { ContentTypes = [contentType] });
@@ -32,7 +32,7 @@ public class ContentActionsTests : TestBase
         var result = await actions.DownloadContent(new DownloadContentRequest
         {
             ContentType = contentType,
-            ContentId = content.Items.First().Id
+            ContentId = content.Items.Last().Id
         });
 
         PrintJsonResult(result);
@@ -48,7 +48,7 @@ public class ContentActionsTests : TestBase
         var result = await actions.UploadContent(new UploadContentRequest
         {
             Content = new FileReference { Name = "content.html", ContentType = "text/html" },
-            Locale = "es-MX"
+            Locale = "es-ES"
         });
 
         PrintJsonResult(result);
