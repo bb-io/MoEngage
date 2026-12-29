@@ -64,7 +64,7 @@ public class EmailTemplateContentService(InvocationContext invocationContext)
             Language = input.Locale,
             UpdatedBy = template.UpdatedBy,
             Subject = input.IncludeSubject == false ? null : template.Subject,
-            SenderName = input.IncludeSenderName == false ? null : template.SenderName,
+            SenderName = input.IncludeSenderName == true ? template.SenderName : null,
             Body = template.Content
         };
     }

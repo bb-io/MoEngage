@@ -24,7 +24,7 @@ public class ContentBlockActions(InvocationContext invocationContext, IFileManag
     public async Task<DownloadContentResponse> DownloadContentBlock([ActionParameter] DownloadContentBlockRequest input) =>
         await _contentFileService.Save(await _contentService.DownloadContent(input));
 
-    [Action("Upload content block", Description = "Save a translated file as a content block. A content block with the same name is overwritten, otherwise a new one is created.")]
+    [Action("Upload content block", Description = "Save a translation as a content block. Overwrites the one with the same name or creates it.")]
     public Task<UploadContentResponse> UploadContentBlock([ActionParameter] UploadContentBlockRequest input) =>
         _contentFileService.Upload(input, content => _contentService.UploadContent(content, input));
 }

@@ -24,7 +24,7 @@ public class CampaignEmailActions(InvocationContext invocationContext, IFileMana
     public async Task<DownloadContentResponse> DownloadCampaignEmail([ActionParameter] DownloadCampaignEmailRequest input) =>
         await _contentFileService.Save(await _contentService.DownloadContent(input));
 
-    [Action("Upload campaign email", Description = "Add a translated email to a draft campaign under the selected locale, or update it when the locale is already there.")]
+    [Action("Upload campaign email", Description = "Add or update a translation in a draft campaign under the selected locale.")]
     public Task<UploadContentResponse> UploadCampaignEmail([ActionParameter] UploadCampaignEmailRequest input) =>
         _contentFileService.Upload(input, content => _contentService.UploadContent(content, input));
 }

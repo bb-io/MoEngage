@@ -26,7 +26,7 @@ public class DownloadCampaignEmailRequest
     [Display("Include subject", Description = "On by default.")]
     public bool? IncludeSubject { get; set; }
 
-    [Display("Include sender name", Description = "On by default.")]
+    [Display("Include sender name", Description = "Off by default.")]
     public bool? IncludeSenderName { get; set; }
 
     [Display("Include preview text", Description = "On by default.")]

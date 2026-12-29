@@ -73,7 +73,8 @@ Advanced settings:
 
 - **Include child campaigns** and **Include archived** (search): Both are off by default.
 - **Variation**: The variation of an A/B test. When you download without it, the first variation is used. Upload each variation separately. Variations you have not uploaded yet keep the text of the default locale.
-- **Include subject**, **Include sender name** and **Include preview text**: All are on by default.
+- **Include subject** and **Include preview text**: Both are on by default.
+- **Include sender name**: Off by default, so the sender name stays as it is in the campaign.
 - **New campaign name**: Renames the campaign during the upload. See the note about tags below.
 - **Email editor**: Emails made with the drag and drop editor are uploaded as custom HTML and open in the Ace editor, unless you select Froala.
 
@@ -85,6 +86,8 @@ Advanced settings:
 
 Advanced settings:
 
+- **Include subject**: On by default.
+- **Include sender name**: Off by default, so the translation keeps the sender name of the original template.
 - **Template name**: Used instead of `{original name}_{locale}`. MoEngage only accepts letters, numbers and underscores and up to 50 characters, so `es-MX` becomes `es_MX`.
 - **Attachment URLs**: Replaces the attachments. When empty, the attachments of the original template are kept.
 

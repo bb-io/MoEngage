@@ -20,7 +20,7 @@ public class ContentPollingList(InvocationContext invocationContext) : Invocable
 
     [BlueprintEventDefinition(BlueprintEvent.ContentCreatedOrUpdated)]
     [PollingEvent("On content created or updated",
-        Description = "Starts a flight for each email campaign, email template or content block created or updated since the last check.")]
+        Description = "Starts when an email campaign, email template or content block is created or updated.")]
     [MultipleEvents]
     public async Task<PollingEventResponse<DateMemory, List<ContentUpdatedItem>>> OnContentCreatedOrUpdated(
         PollingEventRequest<DateMemory> request,
@@ -45,7 +45,7 @@ public class ContentPollingList(InvocationContext invocationContext) : Invocable
     }
 
     [PollingEvent("On tag added",
-        Description = "Starts a flight for each email campaign or content block that got a new tag since the last check. Tags changed in the dashboard after a campaign draft was created are not detected.")]
+        Description = "Starts when content gets a new tag. Tags added in MoEngage to a saved campaign draft are missed.")]
     [MultipleEvents]
     public async Task<PollingEventResponse<TagMemory, List<ContentTagAddedItem>>> OnTagAdded(
         PollingEventRequest<TagMemory> request,

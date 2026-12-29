@@ -5,7 +5,7 @@ namespace Apps.MoEngage.Models.Responses;
 
 public class SearchContentResponse(List<ContentItemResponse> items) : ISearchContentOutput<ContentItemResponse>
 {
-    [Display("Content")]
+    [Display("Items")]
     public IEnumerable<ContentItemResponse> Items { get; } = items;
 
     [Display("Total count")]

@@ -69,7 +69,7 @@ public class CampaignEmailContentService(InvocationContext invocationContext)
             AdminUrl = GetAdminUrl(campaign),
             UpdatedBy = campaign.UpdatedBy,
             Subject = input.IncludeSubject == false ? null : email["subject"]?.ToString(),
-            SenderName = input.IncludeSenderName == false ? null : email["sender_name"]?.ToString(),
+            SenderName = input.IncludeSenderName == true ? email["sender_name"]?.ToString() : null,
             PreviewText = input.IncludePreviewText == false ? null : email["preview_text"]?.ToString(),
             Body = GetEmailHtml(campaign, email)
         };

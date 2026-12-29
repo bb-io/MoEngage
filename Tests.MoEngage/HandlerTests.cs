@@ -28,6 +28,9 @@ public class HandlerTests : TestBase
     public Task ContentBlockTagDataHandler_ReturnsItems() => AssertReturnsItems(new ContentBlockTagDataHandler(InvocationContext));
 
     [TestMethod]
+    public Task AllTagsDataHandler_ReturnsItems() => AssertReturnsItems(new AllTagsDataHandler(InvocationContext));
+
+    [TestMethod]
     public Task ContentBlockTeamDataHandler_ReturnsItems() => AssertReturnsItems(new ContentBlockTeamDataHandler(InvocationContext));
 
     [TestMethod]

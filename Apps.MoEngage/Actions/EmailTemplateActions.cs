@@ -24,7 +24,7 @@ public class EmailTemplateActions(InvocationContext invocationContext, IFileMana
     public async Task<DownloadContentResponse> DownloadEmailTemplate([ActionParameter] DownloadEmailTemplateRequest input) =>
         await _contentFileService.Save(await _contentService.DownloadContent(input));
 
-    [Action("Upload email template", Description = "Save a translated file as an email template. A template with the same name is overwritten, otherwise a new one is created.")]
+    [Action("Upload email template", Description = "Save a translation as an email template. Overwrites the one with the same name or creates it.")]
     public Task<UploadContentResponse> UploadEmailTemplate([ActionParameter] UploadEmailTemplateRequest input) =>
         _contentFileService.Upload(input, content => _contentService.UploadContent(content, input));
 }
