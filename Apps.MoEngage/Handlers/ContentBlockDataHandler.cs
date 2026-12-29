@@ -1,5 +1,5 @@
 using Apps.MoEngage.Models.Requests;
-using Apps.MoEngage.Services;
+using Apps.MoEngage.Services.Content.Concrete;
 using Blackbird.Applications.Sdk.Common.Dynamic;
 using Blackbird.Applications.Sdk.Common.Invocation;
 
@@ -10,7 +10,7 @@ public class ContentBlockDataHandler(InvocationContext invocationContext)
 {
     public async Task<IEnumerable<DataSourceItem>> GetDataAsync(DataSourceContext context, CancellationToken cancellationToken)
     {
-        var blocks = await new ContentBlockService(InvocationContext).Search(
+        var blocks = await new ContentBlockContentService(InvocationContext).SearchContent(
             new SearchContentBlocksRequest { NameContains = context.SearchString });
 
         return blocks.Select(x => new DataSourceItem(x.Id, x.Name));

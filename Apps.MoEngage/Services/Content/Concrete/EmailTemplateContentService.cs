@@ -1,29 +1,29 @@
 using Apps.MoEngage.Constants;
-using Apps.MoEngage.Models.Content;
 using Apps.MoEngage.Models.Dtos;
 using Apps.MoEngage.Models.Requests;
 using Apps.MoEngage.Models.Responses;
+using Apps.MoEngage.Services.Content.Models;
 using Apps.MoEngage.Utils;
 using Blackbird.Applications.Sdk.Common.Exceptions;
 using Blackbird.Applications.Sdk.Common.Invocation;
 using Blackbird.Applications.Sdk.Utils.Extensions.Http;
 using RestSharp;
 
-namespace Apps.MoEngage.Services;
+namespace Apps.MoEngage.Services.Content.Concrete;
 
-public class EmailTemplateService(InvocationContext invocationContext)
+public class EmailTemplateContentService(InvocationContext invocationContext)
     : Invocable(invocationContext), IContentService
 {
     private const int PageSize = 20;
     private const string TemplatesPath = "v2/email-templates";
     private const string DefaultSource = "Blackbird";
 
-    public async Task<List<ContentItemResponse>> Search(ContentFilterRequest filter)
+    public async Task<List<ContentItemResponse>> SearchContent(SearchContentRequest filter)
     {
         if (filter.Tags?.Any() == true)
             return [];
 
-        return await Search(new SearchEmailTemplatesRequest
+        return await SearchContent(new SearchEmailTemplatesRequest
         {
             NameContains = filter.NameContains,
             CreatedAfter = filter.CreatedAfter,
@@ -31,7 +31,7 @@ public class EmailTemplateService(InvocationContext invocationContext)
         });
     }
 
-    public async Task<List<ContentItemResponse>> Search(SearchEmailTemplatesRequest input)
+    public async Task<List<ContentItemResponse>> SearchContent(SearchEmailTemplatesRequest input)
     {
         var templates = await GetTemplates();
 
@@ -43,14 +43,14 @@ public class EmailTemplateService(InvocationContext invocationContext)
             .ToList();
     }
 
-    public Task<ContentDocument> Download(DownloadContentRequest input) =>
-        Download(new DownloadEmailTemplateRequest
+    public Task<ContentDocument> DownloadContent(DownloadContentRequest input) =>
+        DownloadContent(new DownloadEmailTemplateRequest
         {
             TemplateId = input.ContentId,
             Locale = input.Locale
         });
 
-    public async Task<ContentDocument> Download(DownloadEmailTemplateRequest input)
+    public async Task<ContentDocument> DownloadContent(DownloadEmailTemplateRequest input)
     {
         var template = await GetTemplate(input.TemplateId);
         if (string.IsNullOrWhiteSpace(template.Content))
@@ -69,14 +69,14 @@ public class EmailTemplateService(InvocationContext invocationContext)
         };
     }
 
-    public Task<UploadedContent> Upload(ContentDocument content, UploadContentRequest input) =>
-        Upload(content, new UploadEmailTemplateRequest
+    public Task<UploadedContent> UploadContent(ContentDocument content, UploadContentRequest input) =>
+        UploadContent(content, new UploadEmailTemplateRequest
         {
             TemplateId = input.ContentId,
             Locale = input.Locale
         });
 
-    public async Task<UploadedContent> Upload(ContentDocument content, UploadEmailTemplateRequest input)
+    public async Task<UploadedContent> UploadContent(ContentDocument content, UploadEmailTemplateRequest input)
     {
         InputValidator.Require(input.Locale, "Locale");
 

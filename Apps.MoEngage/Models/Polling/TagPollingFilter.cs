@@ -1,10 +1,11 @@
 using Apps.MoEngage.Handlers.Static;
+using Apps.MoEngage.Models.Requests;
 using Blackbird.Applications.Sdk.Common;
 using Blackbird.Applications.Sdk.Common.Dictionaries;
 
-namespace Apps.MoEngage.Models.Requests;
+namespace Apps.MoEngage.Models.Polling;
 
-public class TagFilterRequest : BaseSearchRequest
+public class TagPollingFilter : BaseSearchRequest
 {
     [Display("Content types", Description = "Email campaigns and content blocks when empty.")]
     [StaticDataSource(typeof(TaggableContentTypeDataHandler))]

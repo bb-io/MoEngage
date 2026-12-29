@@ -1,4 +1,4 @@
-namespace Apps.MoEngage.Services;
+namespace Apps.MoEngage.Services.Content;
 
 public interface ITaggableContentService : IContentService
 {

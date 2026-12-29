@@ -7,7 +7,7 @@ using Tests.MoEngage.Base;
 namespace Tests.MoEngage;
 
 [TestClass]
-public class ContentPollingListTests : TestBase
+public class PollingTests : TestBase
 {
     [TestMethod]
     public async Task OnContentCreatedOrUpdated_FirstRun_DoesNotFly()
@@ -15,7 +15,7 @@ public class ContentPollingListTests : TestBase
         var events = new ContentPollingList(InvocationContext);
 
         var result = await events.OnContentCreatedOrUpdated(
-            new PollingEventRequest<DateMemory>(), new ContentFilterRequest());
+            new PollingEventRequest<DateMemory>(), new SearchContentRequest());
 
         Assert.IsFalse(result.FlyBird);
         Assert.IsNotNull(result.Memory);
@@ -30,7 +30,7 @@ public class ContentPollingListTests : TestBase
             Memory = new DateMemory { LastPollingTime = DateTime.UnixEpoch }
         };
 
-        var result = await events.OnContentCreatedOrUpdated(request, new ContentFilterRequest());
+        var result = await events.OnContentCreatedOrUpdated(request, new SearchContentRequest());
 
         PrintJsonResult(result);
         Assert.IsTrue(result.FlyBird);
@@ -41,7 +41,7 @@ public class ContentPollingListTests : TestBase
     {
         var events = new ContentPollingList(InvocationContext);
 
-        var result = await events.OnTagAdded(new PollingEventRequest<TagMemory>(), new TagFilterRequest());
+        var result = await events.OnTagAdded(new PollingEventRequest<TagMemory>(), new TagPollingFilter());
 
         PrintJsonResult(result);
         Assert.IsFalse(result.FlyBird);
@@ -57,7 +57,7 @@ public class ContentPollingListTests : TestBase
             Memory = new TagMemory { LastPollingTime = DateTime.UnixEpoch }
         };
 
-        var result = await events.OnTagAdded(request, new TagFilterRequest());
+        var result = await events.OnTagAdded(request, new TagPollingFilter());
 
         PrintJsonResult(result);
         Assert.IsTrue(result.FlyBird);

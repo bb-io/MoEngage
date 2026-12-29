@@ -1,4 +1,4 @@
-namespace Apps.MoEngage.Models.Content;
+namespace Apps.MoEngage.Services.Content.Models;
 
 public class UploadedContent
 {

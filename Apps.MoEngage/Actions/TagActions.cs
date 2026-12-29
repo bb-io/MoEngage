@@ -1,6 +1,6 @@
 using Apps.MoEngage.Models.Requests;
 using Apps.MoEngage.Models.Responses;
-using Apps.MoEngage.Services;
+using Apps.MoEngage.Services.Content;
 using Blackbird.Applications.Sdk.Common;
 using Blackbird.Applications.Sdk.Common.Actions;
 using Blackbird.Applications.Sdk.Common.Exceptions;
@@ -11,13 +11,13 @@ namespace Apps.MoEngage.Actions;
 [ActionList("Tags")]
 public class TagActions(InvocationContext invocationContext) : Invocable(invocationContext)
 {
-    private readonly ContentServiceFactory contentServices = new(invocationContext);
+    private readonly ContentServiceFactory _contentServiceFactory = new(invocationContext);
 
     [Action("Add tags", Description = "Add tags to an email campaign or content block.")]
     public async Task<AddTagsResponse> AddTags([ActionParameter] TagsRequest input)
     {
         var requestedTags = GetRequestedTags(input);
-        var contentService = contentServices.CreateTaggable(input.ContentType);
+        var contentService = _contentServiceFactory.GetTaggableContentService(input.ContentType);
         var currentTags = await contentService.GetTags(input.ContentId);
 
         var addedTags = requestedTags.Except(currentTags).ToList();
@@ -39,7 +39,7 @@ public class TagActions(InvocationContext invocationContext) : Invocable(invocat
     public async Task<RemoveTagsResponse> RemoveTags([ActionParameter] TagsRequest input)
     {
         var requestedTags = GetRequestedTags(input);
-        var contentService = contentServices.CreateTaggable(input.ContentType);
+        var contentService = _contentServiceFactory.GetTaggableContentService(input.ContentType);
         var currentTags = await contentService.GetTags(input.ContentId);
 
         var removedTags = requestedTags.Intersect(currentTags).ToList();

@@ -1,14 +1,14 @@
 using System.Net.Mime;
 using System.Text;
 using Apps.MoEngage.Constants;
-using Apps.MoEngage.Models.Content;
 using Apps.MoEngage.Models.Requests;
 using Apps.MoEngage.Models.Responses;
+using Apps.MoEngage.Services.Content.Models;
 using Apps.MoEngage.Utils;
+using Blackbird.Applications.SDK.Extensions.FileManagement.Interfaces;
 using Blackbird.Applications.Sdk.Common.Exceptions;
 using Blackbird.Applications.Sdk.Common.Files;
 using Blackbird.Applications.Sdk.Common.Invocation;
-using Blackbird.Applications.SDK.Extensions.FileManagement.Interfaces;
 using Blackbird.Applications.Sdk.Utils.Extensions.Files;
 using Blackbird.Filters.Constants;
 using Blackbird.Filters.Enums;

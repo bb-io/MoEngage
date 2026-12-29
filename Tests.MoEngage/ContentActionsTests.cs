@@ -14,7 +14,7 @@ public class ContentActionsTests : TestBase
     {
         var actions = new ContentActions(InvocationContext, FileManager);
 
-        var result = await actions.SearchContent(new ContentFilterRequest());
+        var result = await actions.SearchContent(new SearchContentRequest());
 
         PrintJsonResult(result);
         Assert.IsTrue(result.Items.Any());
@@ -27,7 +27,7 @@ public class ContentActionsTests : TestBase
     public async Task DownloadContent_FirstFoundContent_ReturnsFile(string contentType)
     {
         var actions = new ContentActions(InvocationContext, FileManager);
-        var content = await actions.SearchContent(new ContentFilterRequest { ContentTypes = [contentType] });
+        var content = await actions.SearchContent(new SearchContentRequest { ContentTypes = [contentType] });
 
         var result = await actions.DownloadContent(new DownloadContentRequest
         {

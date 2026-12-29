@@ -1,17 +1,17 @@
 using Apps.MoEngage.Constants;
-using Apps.MoEngage.Models.Content;
 using Apps.MoEngage.Models.Dtos;
 using Apps.MoEngage.Models.Requests;
 using Apps.MoEngage.Models.Responses;
+using Apps.MoEngage.Services.Content.Models;
 using Apps.MoEngage.Utils;
 using Blackbird.Applications.Sdk.Common.Exceptions;
 using Blackbird.Applications.Sdk.Common.Invocation;
 using Blackbird.Applications.Sdk.Utils.Extensions.Http;
 using RestSharp;
 
-namespace Apps.MoEngage.Services;
+namespace Apps.MoEngage.Services.Content.Concrete;
 
-public class ContentBlockService(InvocationContext invocationContext)
+public class ContentBlockContentService(InvocationContext invocationContext)
     : Invocable(invocationContext), ITaggableContentService
 {
     private const string BlocksPath = "v1/external/campaigns/content-blocks";
@@ -19,8 +19,8 @@ public class ContentBlockService(InvocationContext invocationContext)
     private const string TextFormat = "TEXT";
     private const string CampaignsSource = "CAMPAIGNS";
 
-    public Task<List<ContentItemResponse>> Search(ContentFilterRequest filter) =>
-        Search(new SearchContentBlocksRequest
+    public Task<List<ContentItemResponse>> SearchContent(SearchContentRequest filter) =>
+        SearchContent(new SearchContentBlocksRequest
         {
             NameContains = filter.NameContains,
             CreatedAfter = filter.CreatedAfter,
@@ -29,7 +29,7 @@ public class ContentBlockService(InvocationContext invocationContext)
             ExcludeDrafts = filter.ExcludeDrafts
         });
 
-    public async Task<List<ContentItemResponse>> Search(SearchContentBlocksRequest input)
+    public async Task<List<ContentItemResponse>> SearchContent(SearchContentBlocksRequest input)
     {
         var filters = new Dictionary<string, object>
         {
@@ -53,14 +53,14 @@ public class ContentBlockService(InvocationContext invocationContext)
     public Task<List<ContentBlockDto>> GetBlocks() =>
         SearchBlocks(new Dictionary<string, object> { ["status"] = ContentStatuses.ContentBlock });
 
-    public Task<ContentDocument> Download(DownloadContentRequest input) =>
-        Download(new DownloadContentBlockRequest
+    public Task<ContentDocument> DownloadContent(DownloadContentRequest input) =>
+        DownloadContent(new DownloadContentBlockRequest
         {
             ContentBlockId = input.ContentId,
             Locale = input.Locale
         });
 
-    public async Task<ContentDocument> Download(DownloadContentBlockRequest input)
+    public async Task<ContentDocument> DownloadContent(DownloadContentBlockRequest input)
     {
         var block = await GetBlock(input.ContentBlockId);
 
@@ -77,14 +77,14 @@ public class ContentBlockService(InvocationContext invocationContext)
         };
     }
 
-    public Task<UploadedContent> Upload(ContentDocument content, UploadContentRequest input) =>
-        Upload(content, new UploadContentBlockRequest
+    public Task<UploadedContent> UploadContent(ContentDocument content, UploadContentRequest input) =>
+        UploadContent(content, new UploadContentBlockRequest
         {
             ContentBlockId = input.ContentId,
             Locale = input.Locale
         });
 
-    public async Task<UploadedContent> Upload(ContentDocument content, UploadContentBlockRequest input)
+    public async Task<UploadedContent> UploadContent(ContentDocument content, UploadContentBlockRequest input)
     {
         InputValidator.Require(input.Locale, "Locale");
 

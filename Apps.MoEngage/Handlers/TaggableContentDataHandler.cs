@@ -5,4 +5,4 @@ using Blackbird.Applications.Sdk.Common.Invocation;
 namespace Apps.MoEngage.Handlers;
 
 public class TaggableContentDataHandler(InvocationContext invocationContext, [ActionParameter] TagsRequest input)
-    : BaseContentDataHandler(invocationContext, input.ContentType);
+    : ContentDataHandlerBase(invocationContext, input.ContentType);

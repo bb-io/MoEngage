@@ -5,7 +5,7 @@ using Blackbird.Applications.Sdk.Common.Invocation;
 
 namespace Apps.MoEngage.Handlers;
 
-public abstract class BaseContentDataHandler(InvocationContext invocationContext, string? contentType)
+public abstract class ContentDataHandlerBase(InvocationContext invocationContext, string? contentType)
     : Invocable(invocationContext), IAsyncDataSourceItemHandler
 {
     public Task<IEnumerable<DataSourceItem>> GetDataAsync(DataSourceContext context, CancellationToken cancellationToken)

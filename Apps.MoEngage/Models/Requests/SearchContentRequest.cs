@@ -4,7 +4,7 @@ using Blackbird.Applications.Sdk.Common.Dictionaries;
 
 namespace Apps.MoEngage.Models.Requests;
 
-public class ContentFilterRequest : BaseSearchRequest
+public class SearchContentRequest : BaseSearchRequest
 {
     [Display("Content types", Description = "All content types when empty.")]
     [StaticDataSource(typeof(ContentTypeDataHandler))]

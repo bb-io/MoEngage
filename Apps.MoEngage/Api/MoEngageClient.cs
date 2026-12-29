@@ -36,7 +36,7 @@ public class MoEngageClient : BlackBirdRestClient
             (attempt, result, _) => GetRetryDelay(attempt, result.Result),
             (_, _, _, _) => Task.CompletedTask);
 
-    private readonly string apiKeyName;
+    private readonly string _apiKeyName;
 
     protected override JsonSerializerSettings JsonSettings => new()
     {
@@ -51,7 +51,7 @@ public class MoEngageClient : BlackBirdRestClient
             Timeout = TimeSpan.FromSeconds(180)
         })
     {
-        this.apiKeyName = apiKeyName;
+        _apiKeyName = apiKeyName;
 
         var workspaceId = creds.Get(CredsNames.WorkspaceId).Value.Trim();
         var apiKey = creds.Get(apiKeyName).Value.Trim();
@@ -97,7 +97,7 @@ public class MoEngageClient : BlackBirdRestClient
         return response.StatusCode switch
         {
             HttpStatusCode.Unauthorized => new PluginMisconfigurationException(
-                $"MoEngage did not accept the '{ApiKeyLabels.Get(apiKeyName)}' from your connection: {message}"),
+                $"MoEngage did not accept the '{ApiKeyLabels.Get(_apiKeyName)}' from your connection: {message}"),
             HttpStatusCode.BadRequest
                 or HttpStatusCode.Forbidden
                 or HttpStatusCode.NotFound

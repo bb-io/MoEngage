@@ -1,9 +1,9 @@
-using Blackbird.Applications.Sdk.Common;
 using Blackbird.Applications.SDK.Blueprints.Interfaces.CMS;
+using Blackbird.Applications.Sdk.Common;
 
 namespace Apps.MoEngage.Models.Responses;
 
-public class ContentEventItem : IDownloadContentInput
+public class ContentUpdatedItem : IDownloadContentInput
 {
     [Display("Content ID")]
     public string ContentId { get; set; }
@@ -29,7 +29,7 @@ public class ContentEventItem : IDownloadContentInput
     [Display("Updated by")]
     public string? UpdatedBy { get; set; }
 
-    public ContentEventItem(ContentItemResponse content)
+    public ContentUpdatedItem(ContentItemResponse content)
     {
         ContentId = content.Id;
         ContentType = content.ContentType;

@@ -1,5 +1,5 @@
 using Apps.MoEngage.Models.Requests;
-using Apps.MoEngage.Services;
+using Apps.MoEngage.Services.Content.Concrete;
 using Blackbird.Applications.Sdk.Common.Dynamic;
 using Blackbird.Applications.Sdk.Common.Invocation;
 
@@ -12,7 +12,7 @@ public class CampaignTagDataHandler(InvocationContext invocationContext)
 
     public async Task<IEnumerable<DataSourceItem>> GetDataAsync(DataSourceContext context, CancellationToken cancellationToken)
     {
-        var campaigns = await new CampaignEmailService(InvocationContext).Search(
+        var campaigns = await new CampaignEmailContentService(InvocationContext).SearchContent(
             new SearchCampaignEmailsRequest(), MaximumCampaigns);
 
         return campaigns

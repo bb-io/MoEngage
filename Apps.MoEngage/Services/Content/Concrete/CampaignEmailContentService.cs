@@ -1,8 +1,8 @@
 using Apps.MoEngage.Constants;
-using Apps.MoEngage.Models.Content;
 using Apps.MoEngage.Models.Dtos;
 using Apps.MoEngage.Models.Requests;
 using Apps.MoEngage.Models.Responses;
+using Apps.MoEngage.Services.Content.Models;
 using Apps.MoEngage.Utils;
 using Blackbird.Applications.Sdk.Common.Exceptions;
 using Blackbird.Applications.Sdk.Common.Invocation;
@@ -10,9 +10,9 @@ using Blackbird.Applications.Sdk.Utils.Extensions.Http;
 using Newtonsoft.Json.Linq;
 using RestSharp;
 
-namespace Apps.MoEngage.Services;
+namespace Apps.MoEngage.Services.Content.Concrete;
 
-public class CampaignEmailService(InvocationContext invocationContext)
+public class CampaignEmailContentService(InvocationContext invocationContext)
     : Invocable(invocationContext), ITaggableContentService
 {
     private const int PageSize = 15;
@@ -20,8 +20,8 @@ public class CampaignEmailService(InvocationContext invocationContext)
     private const string OneTimeDelivery = "ONE_TIME";
     private const string DateFormat = "yyyy-MM-ddTHH:mm:ss";
 
-    public Task<List<ContentItemResponse>> Search(ContentFilterRequest filter) =>
-        Search(new SearchCampaignEmailsRequest
+    public Task<List<ContentItemResponse>> SearchContent(SearchContentRequest filter) =>
+        SearchContent(new SearchCampaignEmailsRequest
         {
             NameContains = filter.NameContains,
             CreatedAfter = filter.CreatedAfter,
@@ -30,7 +30,7 @@ public class CampaignEmailService(InvocationContext invocationContext)
             ExcludeDrafts = filter.ExcludeDrafts
         });
 
-    public async Task<List<ContentItemResponse>> Search(SearchCampaignEmailsRequest input, int? maximumItems = null)
+    public async Task<List<ContentItemResponse>> SearchContent(SearchCampaignEmailsRequest input, int? maximumItems = null)
     {
         var campaigns = await CampaignsClient.Paginate<DataDto<CampaignsDto>, CampaignDto>(
             page => CreateSearchRequest(input, page),
@@ -41,15 +41,15 @@ public class CampaignEmailService(InvocationContext invocationContext)
         return campaigns.Select(CreateItem).ToList();
     }
 
-    public Task<ContentDocument> Download(DownloadContentRequest input) =>
-        Download(new DownloadCampaignEmailRequest
+    public Task<ContentDocument> DownloadContent(DownloadContentRequest input) =>
+        DownloadContent(new DownloadCampaignEmailRequest
         {
             CampaignId = input.ContentId,
             Locale = input.Locale,
             DefaultLocaleLanguage = input.DefaultLocaleLanguage
         });
 
-    public async Task<ContentDocument> Download(DownloadCampaignEmailRequest input)
+    public async Task<ContentDocument> DownloadContent(DownloadCampaignEmailRequest input)
     {
         var campaign = await GetEmailCampaign(input.CampaignId);
         var locale = string.IsNullOrWhiteSpace(input.Locale) ? SystemInfo.DefaultLocale : input.Locale;
@@ -75,14 +75,14 @@ public class CampaignEmailService(InvocationContext invocationContext)
         };
     }
 
-    public Task<UploadedContent> Upload(ContentDocument content, UploadContentRequest input) =>
-        Upload(content, new UploadCampaignEmailRequest
+    public Task<UploadedContent> UploadContent(ContentDocument content, UploadContentRequest input) =>
+        UploadContent(content, new UploadCampaignEmailRequest
         {
             CampaignId = input.ContentId,
             Locale = input.Locale
         });
 
-    public async Task<UploadedContent> Upload(ContentDocument content, UploadCampaignEmailRequest input)
+    public async Task<UploadedContent> UploadContent(ContentDocument content, UploadCampaignEmailRequest input)
     {
         var campaign = await GetEmailCampaign(GetTargetCampaignId(content, input));
         if (campaign.Status != ContentStatuses.Draft)

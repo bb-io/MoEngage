@@ -1,6 +1,6 @@
 using System.Net;
 using Apps.MoEngage.Constants;
-using Apps.MoEngage.Models.Content;
+using Apps.MoEngage.Services.Content.Models;
 using HtmlAgilityPack;
 
 namespace Apps.MoEngage.Utils;

@@ -1,6 +1,6 @@
 using Apps.MoEngage.Utils;
 
-namespace Apps.MoEngage.Models.Content;
+namespace Apps.MoEngage.Services.Content.Models;
 
 public class ContentDocument
 {
