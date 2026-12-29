@@ -1,0 +1,11 @@
+{
+  "ConnectionDefinition": {
+    "data_center": "",
+    "workspace_id": "",
+    "campaigns_api_key": "",
+    "content_api_key": "",
+    "data_api_key": "",
+    "user_email": ""
+  },
+  "TestFolder": "TestFiles"
+}

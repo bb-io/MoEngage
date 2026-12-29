@@ -1,0 +1,24 @@
+using Apps.MoEngage.Constants;
+using Apps.MoEngage.Models.Requests;
+using Blackbird.Applications.Sdk.Common;
+using Blackbird.Applications.Sdk.Common.Dynamic;
+using Blackbird.Applications.Sdk.Common.Exceptions;
+using Blackbird.Applications.Sdk.Common.Invocation;
+
+namespace Apps.MoEngage.Handlers;
+
+public class TagDataHandler(InvocationContext invocationContext, [ActionParameter] TagsRequest input)
+    : Invocable(invocationContext), IAsyncDataSourceItemHandler
+{
+    public Task<IEnumerable<DataSourceItem>> GetDataAsync(DataSourceContext context, CancellationToken cancellationToken)
+    {
+        IAsyncDataSourceItemHandler handler = input.ContentType switch
+        {
+            ContentTypes.EmailCampaign => new CampaignTagDataHandler(InvocationContext),
+            ContentTypes.ContentBlock => new ContentBlockTagDataHandler(InvocationContext),
+            _ => throw new PluginMisconfigurationException("Please select a 'Content type' first.")
+        };
+
+        return handler.GetDataAsync(context, cancellationToken);
+    }
+}
