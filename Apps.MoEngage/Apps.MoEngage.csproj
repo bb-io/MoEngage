@@ -6,7 +6,7 @@
         <Nullable>enable</Nullable>
         <Product>MoEngage</Product>
         <Description>Customer engagement platform for campaigns, email templates and content blocks</Description>
-        <Version>1.0.3</Version>
+        <Version>1.0.4</Version>
         <AssemblyName>Apps.MoEngage</AssemblyName>
     </PropertyGroup>
 

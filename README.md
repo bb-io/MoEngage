@@ -74,8 +74,8 @@ Advanced settings:
 - **Include child campaigns** and **Include archived** (search): Both are off by default.
 - **Variation**: The variation of an A/B test. When you download without it, the first variation is used. Upload each variation separately. Variations you have not uploaded yet keep the text of the default locale.
 - **Include subject** and **Include preview text**: Both are on by default.
-- **Include sender name**: Off by default, so the sender name stays as it is in the campaign.
-- **New campaign name**: Renames the campaign during the upload. See the note about tags below.
+- **Include sender name**: Off by default, so your sender name, for example your brand name, is not translated and stays as it is in the campaign. Turn it on if you want to translate it.
+- **New campaign name**: Renames the campaign during the upload. This can overwrite tags, see [known limitations](#known-limitations).
 - **Email editor**: Emails made with the drag and drop editor are uploaded as custom HTML and open in the Ace editor, unless you select Froala.
 
 ### Email templates
@@ -87,11 +87,9 @@ Advanced settings:
 Advanced settings:
 
 - **Include subject**: On by default.
-- **Include sender name**: Off by default, so the translation keeps the sender name of the original template.
+- **Include sender name**: Off by default, so your sender name is not translated and stays the same as in the original template. Turn it on if you want to translate it.
 - **Template name**: Used instead of `{original name}_{locale}`. MoEngage only accepts letters, numbers and underscores and up to 50 characters, so `es-MX` becomes `es_MX`.
 - **Attachment URLs**: Replaces the attachments. When empty, the attachments of the original template are kept.
-
-> Overwriting email templates is not enabled in MoEngage by default. Ask MoEngage support to turn on the template update API for your workspace.
 
 ### Content blocks
 
@@ -117,19 +115,38 @@ Email templates do not have tags. Email campaigns use tag names. Content blocks 
 
 ## Events
 
-- **On content created or updated** starts a flight for each email campaign, email template or content block that was created or updated since the last check.
+- **On content created or updated** starts a flight for each email template or content block that was created or updated since the last check, and for each new email campaign.
 - **On tag added** starts a flight for each email campaign or content block that got a new tag since the last check.
 
 You can filter both events by content type, name, tag and creation date, and exclude drafts.
 
-> Uploading a translation also updates content. Use a filter in **On content created or updated**, such as _Name contains_, to prevent your translations from starting the same bird again. For campaigns you can remove that text from the name with _New campaign name_.
+> Read the [known limitations](#known-limitations) before you use events. Not every change in MoEngage starts a bird, and uploaded translations can start the same bird again.
 
 ## Known limitations
 
-- **Tags of email campaigns**: MoEngage only reports the tags a campaign had when its draft was first saved. Tags changed later in the dashboard are not visible to **On tag added**, **Search content** and the tag actions. **Add tags**, **Remove tags** and _New campaign name_ can overwrite tags that were changed in the dashboard. As a workaround, add a word to the campaign name and use **On content created or updated** with _Name contains_, or duplicate the campaign after its tags are set.
-- **Email templates**: The preview text and older versions of a template are not available.
-- **Flows and cards** are not supported. Use content blocks in them and translate the content blocks.
-- **Push, SMS and in-app campaigns** are not supported. Use content blocks for this content.
+Most of these limitations come from the MoEngage API, and the app does not work around them.
+
+### Events
+
+- **Changes to campaign drafts do not start a bird.** MoEngage does not tell us when a draft was changed. **On content created or updated** only starts for new campaign drafts, not when you edit or rename an existing one.
+- **A translation can start the same bird again.** Translated email templates and content blocks are saved as separate copies, and **On content created or updated** sees them as new or updated content. A _Name contains_ filter does not stop this by default, because the name of the copy includes the original name.
+- **Later changes to campaign tags are not visible.** MoEngage only shares the tags a campaign had when its draft was first saved. Tags you change in MoEngage after that do not start **On tag added** and are not found by **Search content**. **Add tags**, **Remove tags** and _New campaign name_ can also overwrite them. Set the tags before you save the draft for the first time. Content blocks do not have this problem.
+
+### Email campaigns
+
+- **Every locale needs a 'From' email address.** If it is missing in even one locale, MoEngage does not accept the translation. Check this before you start translating.
+- **Drag and drop emails become HTML emails.** After you upload a translation, you can no longer edit the email with the drag and drop editor.
+- **Locales can be hidden in campaigns that were not created in the MoEngage dashboard.** If a campaign was created by another tool through the MoEngage API, its translations are saved but the dashboard may not show them. Campaigns created in the dashboard are not affected.
+
+### Email templates
+
+- **Overwriting templates may need to be turned on by MoEngage.** Creating new templates works right away. To upload a translation again and replace the existing template, ask your MoEngage Customer Success Manager or MoEngage support to turn on the template update API.
+- **Preview text and older versions** of a template are not available.
+
+### Not supported
+
+- **Flows.** The app cannot translate the messages inside a flow. MoEngage lets other apps see that a flow exists and which messages it has, but not get the text of messages in a draft flow or save translations to a flow. This applies to every message in the flow: email, push, in-app and cards.
+- **Cards, push, SMS and in-app campaigns.** Only email campaigns, email templates and content blocks can be translated.
 
 ## Feedback
 
