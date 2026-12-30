@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text;
 using Apps.MoEngage.Constants;
+using Apps.MoEngage.Models.Dtos;
 using Blackbird.Applications.Sdk.Common.Authentication;
 using Blackbird.Applications.Sdk.Common.Exceptions;
 using Blackbird.Applications.Sdk.Utils.Extensions.Sdk;
@@ -88,6 +89,24 @@ public class MoEngageClient : BlackBirdRestClient
             if (pageItems.Count < pageSize || items.Count >= maximumItems)
                 return items;
         }
+    }
+
+    public async Task<List<T>> PaginateWithCursor<T>(RestRequest request)
+    {
+        var items = new List<T>();
+        CursorPaginationDto? pagination;
+
+        do
+        {
+            var page = await ExecuteWithErrorHandling<CursorPageDto<T>>(request);
+            items.AddRange(page.Data);
+            pagination = page.Pagination;
+
+            if (!string.IsNullOrEmpty(pagination?.NextCursor))
+                request.AddOrUpdateParameter("cursor", pagination.NextCursor, ParameterType.QueryString);
+        } while (pagination?.HasMore == true && !string.IsNullOrEmpty(pagination.NextCursor));
+
+        return items;
     }
 
     protected override Exception ConfigureErrorException(RestResponse response)

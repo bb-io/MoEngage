@@ -1,4 +1,5 @@
 using Apps.MoEngage.Constants;
+using Apps.MoEngage.Models.Identifiers;
 using Apps.MoEngage.Models.Requests;
 using Apps.MoEngage.Models.Responses;
 using Apps.MoEngage.Services;
@@ -34,9 +35,11 @@ public class ContentActions(InvocationContext invocationContext, IFileManagement
 
     [BlueprintActionDefinition(BlueprintAction.DownloadContent)]
     [Action("Download content", Description = "Download an email campaign, email template or content block as an HTML file for translation.")]
-    public async Task<DownloadContentResponse> DownloadContent([ActionParameter] DownloadContentRequest input)
+    public async Task<DownloadContentResponse> DownloadContent(
+        [ActionParameter] ContentTypeIdentifier contentType,
+        [ActionParameter] DownloadContentRequest input)
     {
-        var content = await _contentServiceFactory.GetContentService(input.ContentType).DownloadContent(input);
+        var content = await _contentServiceFactory.GetContentService(contentType.ContentType).DownloadContent(input);
 
         return await _contentFileService.Save(content);
     }

@@ -14,6 +14,6 @@ public class UploadContentRequest : BaseUploadRequest, IUploadContentInput
     public string? ContentType { get; set; }
 
     [Display("Content ID", Description = "The content to update. When empty, an email campaign is found from the file, and an email template or content block is created or updated by its name with the locale added.")]
-    [DataSource(typeof(UploadContentDataHandler))]
+    [DataSource(typeof(ContentDataHandler))]
     public string? ContentId { get; set; }
 }

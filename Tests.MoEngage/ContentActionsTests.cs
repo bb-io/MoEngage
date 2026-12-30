@@ -1,5 +1,6 @@
 using Apps.MoEngage.Actions;
 using Apps.MoEngage.Constants;
+using Apps.MoEngage.Models.Identifiers;
 using Apps.MoEngage.Models.Requests;
 using Blackbird.Applications.Sdk.Common.Files;
 using Tests.MoEngage.Base;
@@ -29,11 +30,9 @@ public class ContentActionsTests : TestBase
         var actions = new ContentActions(InvocationContext, FileManager);
         var content = await actions.SearchContent(new SearchContentRequest { ContentTypes = [contentType] });
 
-        var result = await actions.DownloadContent(new DownloadContentRequest
-        {
-            ContentType = contentType,
-            ContentId = content.Items.Last().Id
-        });
+        var result = await actions.DownloadContent(
+            new ContentTypeIdentifier { ContentType = contentType },
+            new DownloadContentRequest { ContentId = content.Items.Last().Id });
 
         PrintJsonResult(result);
         Assert.IsTrue(result.Content.Name.EndsWith(".html"));

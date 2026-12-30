@@ -264,7 +264,7 @@ public class CampaignEmailContentService(InvocationContext invocationContext)
             return locale;
 
         var request = new RestRequest("v5/locales").AddQueryParameter("name", locale);
-        var response = await ContentClient.ExecuteWithErrorHandling<LocalesPageDto>(request);
+        var response = await ContentClient.ExecuteWithErrorHandling<CursorPageDto<LocaleDto>>(request);
 
         return response.Data.FirstOrDefault(x => string.Equals(x.Name, locale, StringComparison.OrdinalIgnoreCase))?.Name
             ?? throw new PluginMisconfigurationException(

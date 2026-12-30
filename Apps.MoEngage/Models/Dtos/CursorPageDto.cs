@@ -2,10 +2,10 @@ using Newtonsoft.Json;
 
 namespace Apps.MoEngage.Models.Dtos;
 
-public class LocalesPageDto
+public class CursorPageDto<T>
 {
     [JsonProperty("data")]
-    public List<LocaleDto> Data { get; set; } = [];
+    public List<T> Data { get; set; } = [];
 
     [JsonProperty("pagination")]
     public CursorPaginationDto? Pagination { get; set; }

@@ -1,5 +1,5 @@
 using Apps.MoEngage.Constants;
-using Apps.MoEngage.Models.Requests;
+using Apps.MoEngage.Models.Identifiers;
 using Blackbird.Applications.Sdk.Common;
 using Blackbird.Applications.Sdk.Common.Dynamic;
 using Blackbird.Applications.Sdk.Common.Exceptions;
@@ -7,7 +7,7 @@ using Blackbird.Applications.Sdk.Common.Invocation;
 
 namespace Apps.MoEngage.Handlers;
 
-public class TagDataHandler(InvocationContext invocationContext, [ActionParameter] TagsRequest input)
+public class TagDataHandler(InvocationContext invocationContext, [ActionParameter] ContentTypeIdentifier input)
     : Invocable(invocationContext), IAsyncDataSourceItemHandler
 {
     public Task<IEnumerable<DataSourceItem>> GetDataAsync(DataSourceContext context, CancellationToken cancellationToken)

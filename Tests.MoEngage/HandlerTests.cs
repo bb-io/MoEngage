@@ -1,6 +1,6 @@
 using Apps.MoEngage.Constants;
 using Apps.MoEngage.Handlers;
-using Apps.MoEngage.Models.Requests;
+using Apps.MoEngage.Models.Identifiers;
 using Blackbird.Applications.Sdk.Common.Dynamic;
 using Tests.MoEngage.Base;
 
@@ -34,20 +34,17 @@ public class HandlerTests : TestBase
     public Task ContentBlockTeamDataHandler_ReturnsItems() => AssertReturnsItems(new ContentBlockTeamDataHandler(InvocationContext));
 
     [TestMethod]
-    public Task DownloadContentDataHandler_ReturnsItems() => AssertReturnsItems(
-        new DownloadContentDataHandler(InvocationContext, new DownloadContentRequest { ContentType = ContentTypes.EmailCampaign }));
+    [DataRow(ContentTypes.EmailCampaign)]
+    [DataRow(ContentTypes.EmailTemplate)]
+    [DataRow(ContentTypes.ContentBlock)]
+    public Task ContentDataHandler_ReturnsItems(string contentType) => AssertReturnsItems(
+        new ContentDataHandler(InvocationContext, new ContentTypeIdentifier { ContentType = contentType }));
 
     [TestMethod]
-    public Task UploadContentDataHandler_ReturnsItems() => AssertReturnsItems(
-        new UploadContentDataHandler(InvocationContext, new UploadContentRequest { ContentType = ContentTypes.EmailTemplate }));
-
-    [TestMethod]
-    public Task TaggableContentDataHandler_ReturnsItems() => AssertReturnsItems(
-        new TaggableContentDataHandler(InvocationContext, new TagsRequest { ContentType = ContentTypes.ContentBlock }));
-
-    [TestMethod]
-    public Task TagDataHandler_ReturnsItems() => AssertReturnsItems(
-        new TagDataHandler(InvocationContext, new TagsRequest { ContentType = ContentTypes.EmailCampaign }));
+    [DataRow(ContentTypes.EmailCampaign)]
+    [DataRow(ContentTypes.ContentBlock)]
+    public Task TagDataHandler_ReturnsItems(string contentType) => AssertReturnsItems(
+        new TagDataHandler(InvocationContext, new ContentTypeIdentifier { ContentType = contentType }));
 
     private static async Task AssertReturnsItems(IAsyncDataSourceItemHandler handler)
     {
